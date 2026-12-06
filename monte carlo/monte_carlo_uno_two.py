@@ -1,70 +1,35 @@
+
 import random
+import time
 from collections import defaultdict
 
-COLORS = ["R", "G", "B", "Y"]
+import numpy as np
+import matplotlib.pyplot as plt
+import rlcard
 
 
-class Uno:
-    def __init__(self):
-        self.reset()
-
-    def reset(self):
-        self.deck = [
-            (color, number)
-            for color in COLORS
-            for number in range(10)
-        ] * 2
-
-        random.shuffle(self.deck)
-
-        self.hands = [
-            [self.deck.pop() for _ in range(6)]
-            for _ in range(2)
-        ]
-
-        self.top = self.deck.pop()
-        self.player = 0
-
-    def legal_actions(self, player):
-        actions = [
-            card for card in set(self.hands[player])
-            if card[0] == self.top[0]
-            or card[1] == self.top[1]
-        ]
-
-        return actions if actions else ["DRAW"]
-
-    def step(self, action):
-        p = self.player
-
-        if action == "DRAW":
-            if self.deck:
-                self.hands[p].append(self.deck.pop())
-        else:
-            self.hands[p].remove(action)
-            self.top = action
-
-        if not self.hands[p]:
-            return True, p
-
-        self.player = 1 - p
-        return False, None
-
+# -----------------------------------------
+# Monte Carlo Agent
+# -----------------------------------------
 
 class MonteCarloAgent:
+
     def __init__(self, epsilon=0.1, gamma=0.9):
         self.Q = defaultdict(float)
         self.N = defaultdict(int)
+
         self.epsilon = epsilon
         self.gamma = gamma
 
     def choose_action(self, state, actions):
+
         # Epsilon-greedy policy
         if random.random() < self.epsilon:
             return random.choice(actions)
 
         best_value = max(
-            self.Q[(state, action)] for action in actions
+            self.Q[(state, action)]
+            for action in actions
         )
 
         best_actions = [
@@ -75,9 +40,11 @@ class MonteCarloAgent:
         return random.choice(best_actions)
 
     def update(self, episode, final_reward):
+
         G = final_reward
         returns = []
 
+        # Calculate discounted returns
         for state, action in reversed(episode):
             returns.append((state, action, G))
             G *= self.gamma
@@ -85,7 +52,9 @@ class MonteCarloAgent:
         visited = set()
         q_changes = []
 
+        # First-visit Monte Carlo updates
         for state, action, G in reversed(returns):
+
             key = (state, action)
 
             if key in visited:
@@ -96,60 +65,116 @@ class MonteCarloAgent:
             old_q = self.Q[key]
 
             self.N[key] += 1
+
             self.Q[key] += (
                 G - self.Q[key]
             ) / self.N[key]
 
-            q_changes.append(abs(self.Q[key] - old_q))
+            q_changes.append(
+                abs(self.Q[key] - old_q)
+            )
 
-        return sum(q_changes) / len(q_changes) if q_changes else 0
+        return (
+            sum(q_changes) / len(q_changes)
+            if q_changes else 0
+        )
 
 
-def get_state(game):
-    return (
-        tuple(sorted(game.hands[0])),
-        game.top,
-        len(game.hands[1])
+# -----------------------------------------
+# State Representation
+# -----------------------------------------
+
+def get_state(state):
+
+    # Convert RLCard observation into
+    # a hashable tuple for the Q-table.
+
+    return tuple(
+        np.asarray(state['obs']).flatten().tolist()
     )
 
 
-def play_game(game, agent, max_turns=200):
-    game.reset()
+# -----------------------------------------
+# Play One UNO Game
+# -----------------------------------------
+
+def play_game(env, agent, max_turns=1000):
+
+    state, player = env.reset()
+
     episode = []
 
     for _ in range(max_turns):
-        player = game.player
-        actions = game.legal_actions(player)
+
+        if env.is_over():
+            break
+
+        # Get the current player's state
+        current_state = env.get_state(player)
+
+        # Legal actions are integer action IDs
+        legal_actions = list(
+            current_state['legal_actions'].keys()
+        )
 
         if player == 0:
-            state = get_state(game)
-            action = agent.choose_action(state, actions)
-            episode.append((state, action))
+
+            # RL agent
+            encoded_state = get_state(current_state)
+
+            action = agent.choose_action(
+                encoded_state,
+                legal_actions
+            )
+
+            episode.append((
+                encoded_state,
+                action
+            ))
+
         else:
-            action = random.choice(actions)
 
-        done, winner = game.step(action)
+            # Random opponent
+            action = random.choice(legal_actions)
 
-        if done:
-            reward = 1 if winner == 0 else -1
-            q_change = agent.update(episode, reward)
-            return winner, q_change
+        # Execute action in RLCard
+        state, player = env.step(action)
 
-    return None, 0
+    # Check whether the game completed
+    if not env.is_over():
+        return None, 0
+
+    # Get final rewards
+    rewards = env.get_payoffs()
+
+    final_reward = rewards[0]
+
+    # Update Monte Carlo agent
+    q_change = agent.update(
+        episode,
+        final_reward
+    )
+
+    winner = 0 if final_reward > 0 else 1
+
+    return winner, q_change
 
 
-import time
-import numpy as np
-import matplotlib.pyplot as plt
-
+# -----------------------------------------
+# Main Training Function
+# -----------------------------------------
 
 def main():
+
     num_games = 30000
     window = 500
+
     tolerance = 0.02
     patience = 5
 
-    game = Uno()
+    # Create RLCard UNO environment
+    env = rlcard.make('uno')
+
     agent = MonteCarloAgent(
         epsilon=0.1,
         gamma=0.9
@@ -171,23 +196,33 @@ def main():
 
     start_time = time.perf_counter()
 
-    print("Training Monte Carlo UNO Agent.")
+    print("Training Monte Carlo UNO Agent using RLCard.")
 
     for i in range(num_games):
-        winner, q_change = play_game(game, agent)
+
+        winner, q_change = play_game(
+            env,
+            agent
+        )
 
         if winner == 0:
+
             player1_wins += 1
             win_history.append(1)
+
         elif winner == 1:
+
             player2_wins += 1
             win_history.append(0)
+
         else:
+
             draws += 1
             win_history.append(0)
 
         q_change_history.append(q_change)
 
+        # Calculate convergence every 500 games
         if (i + 1) % window == 0:
 
             recent_win_rate = np.mean(
@@ -204,6 +239,7 @@ def main():
 
             # Check convergence using win rate
             if len(win_rates) >= 2:
+
                 difference = abs(
                     win_rates[-1] - win_rates[-2]
                 )
@@ -217,6 +253,7 @@ def main():
                     stable_count >= patience
                     and convergence_episode is None
                 ):
+
                     convergence_episode = i + 1
 
             print(
@@ -225,18 +262,33 @@ def main():
                 f"Q Change = {recent_q_change:.6f}"
             )
 
-    elapsed_time = time.perf_counter() - start_time
+    elapsed_time = (
+        time.perf_counter() - start_time
+    )
+
+    # -------------------------------------
+    # Training Results
+    # -------------------------------------
+
+    completed_games = (
+        player1_wins + player2_wins
+    )
 
     print("\nTraining Complete!")
-    print(f"Total Games: {num_games}")
+
+    print(f"Total Games Attempted: {num_games}")
+    print(f"Completed Games: {completed_games}")
+
     print(f"Player 1 Wins: {player1_wins}")
     print(f"Player 2 Wins: {player2_wins}")
-    print(f"Draws: {draws}")
+    print(f"Draws/Truncated Games: {draws}")
 
-    print(
-        f"Final Win Rate: "
-        f"{player1_wins / num_games:.2%}"
-    )
+    if completed_games > 0:
+
+        print(
+            f"Player 1 Win Rate: "
+            f"{player1_wins / completed_games:.2%}"
+        )
 
     print(
         f"Training Time: {elapsed_time:.2f} seconds"
@@ -248,20 +300,31 @@ def main():
     )
 
     if convergence_episode is not None:
+
         print(
             f"Convergence Episode: "
             f"{convergence_episode}"
         )
+
     else:
+
         print("Convergence not detected.")
 
     print(
-        f"Learned State-Action Pairs: {len(agent.Q)}"
+        f"Learned State-Action Pairs: "
+        f"{len(agent.Q)}"
     )
 
-    # Plot convergence
-    fig, axes = plt.subplots(2, 1, figsize=(10, 8))
+    # -------------------------------------
+    # Plot Convergence
+    # -------------------------------------
 
+    fig, axes = plt.subplots(
+        2, 1,
+        figsize=(10, 8)
+    )
+
+    # Win rate convergence
     axes[0].plot(
         episodes,
         win_rates,
@@ -269,6 +332,7 @@ def main():
     )
 
     if convergence_episode is not None:
+
         axes[0].axvline(
             convergence_episode,
             linestyle="--",
@@ -278,10 +342,15 @@ def main():
 
     axes[0].set_xlabel("Training Episodes")
     axes[0].set_ylabel("Win Rate")
-    axes[0].set_title("Monte Carlo UNO Win Rate Convergence")
+
+    axes[0].set_title(
+        "Monte Carlo UNO Win Rate Convergence (RLCard)"
+    )
+
     axes[0].legend()
     axes[0].grid(True)
 
+    # Q-value convergence
     axes[1].plot(
         episodes,
         q_changes,
@@ -290,7 +359,11 @@ def main():
 
     axes[1].set_xlabel("Training Episodes")
     axes[1].set_ylabel("Average Absolute Q Change")
-    axes[1].set_title("Monte Carlo Q-value Convergence")
+
+    axes[1].set_title(
+        "Monte Carlo Q-value Convergence (RLCard)"
+    )
+
     axes[1].legend()
     axes[1].grid(True)
 

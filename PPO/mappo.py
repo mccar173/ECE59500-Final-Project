@@ -11,36 +11,18 @@ import rlcard
 from rlcard.agents import RandomAgent
 from rlcard.envs.uno import UnoEnv 
 from rlcard.games.uno.utils import ACTION_SPACE, ACTION_LIST
-import pettingzoo
 
 from rlcard.games.nolimitholdem import Action
 from rlcard.games.nolimitholdem.game import Stage
 from rlcard.games.limitholdem.game import PlayerStatus
 
-import ray
-from ray.rllib.algorithms.ppo import PPOConfig
-from ray.rllib.policy.policy import Policy
-from ray.rllib.models.preprocessors import get_preprocessor
-from ray.rllib.env.wrappers.pettingzoo_env import PettingZooEnv
-
-
 from sb3_contrib import MaskablePPO
-from sb3_contrib.common.envs import InvalidActionEnvDiscrete
 from sb3_contrib.common.maskable.evaluation import evaluate_policy
 from sb3_contrib.common.maskable.utils import get_action_masks
 from sb3_contrib.common.wrappers import ActionMasker
-from stable_baselines3.common.monitor import Monitor
-# This is a drop-in replacement for EvalCallback
-from sb3_contrib.common.maskable.callbacks import MaskableEvalCallback
 from stable_baselines3.common.env_checker import check_env
 
 import numpy as np
-from rlcard.utils import (
-    set_seed,
-    tournament,
-    Logger,
-    plot_curve,
-)
 
 from gymnasium import spaces
 import gymnasium
@@ -50,10 +32,11 @@ from stable_baselines3.common.logger import configure
 import pandas as pd
 import matplotlib.pyplot as plt
 
-
+# This is the wrapper around the Gymnasium environment for Uno
 class Uno(gymnasium.Env):
     def __init__(self, env):
         super().__init__()
+        # Add in the observation and action space to make it a Gymnasium environment
         self.observation_space = spaces.Box(0, 100, shape=(4, 4, 15), dtype=np.int64) 
         self.action_space = spaces.Discrete(61)
         self.env = env
@@ -66,33 +49,35 @@ class Uno(gymnasium.Env):
         keys = {'obs'}
         obs = {k: v for k, v in observation.items() if k in keys}
         obs = obs.pop("obs")
-        # obs['action_mask'] = obs.pop("legal_actions")
-
         info = {'player_id': player_id} | observation
         
+        # Modify the return to get the observation and info expected for Gymnasium environment
         return obs, info
 
     def step(self, action, raw_action=False):
         if not raw_action:
             action = self.env._decode_action(action)
 
-        self.env.timestep += 1
-        # Record the action for human interface
-        
+        self.env.timestep += 1   
         self.action_recorder.append((self.env.get_player_id(), action))
         next_state, next_player_id = self.env.game.step(action)
+        # modify the step to get the proper information for Gymnasium environment
         observation = self.env._extract_state(next_state)
         keys = {'obs'}
         obs = {k: v for k, v in observation.items() if k in keys}
         obs = obs.pop("obs")
-        # obs['action_mask'] = obs.pop("legal_actions")
+        
         
         reward = float(self.env.get_payoffs()[self.env.get_player_id()])
         terminated = self.env.is_over()
         truncated = False
         info = {'player_id': next_player_id} | observation
+
+        # determine if the agent won
         if terminated and (self.env.get_payoffs()[0] == 1):
             reward = 1
+
+        # Loop through the rest of the players and play for them until the PPO agent is the next player
         if not terminated:
             player_id = next_player_id
             while(player_id != 0):
@@ -100,15 +85,16 @@ class Uno(gymnasium.Env):
                 obs, reward, terminated, truncated, info = self.step(action)
                 player_id = info['player_id']
                 if terminated:
-                    # (f"Winner is: {self.env.game.round.winner} Reward is: {reward}")
                     terminated = True
                     break
        
         return obs, reward, terminated, truncated, info
     
+# Wrapper class for Poker to modify to Gymnasium environment
 class Poker(gymnasium.Env):
     def __init__(self, env):
         super().__init__()
+        # Create the observation and action space that are required
         observation = np.ones(54)
         observation = observation * 2
         observation[52] = 1000
@@ -124,11 +110,9 @@ class Poker(gymnasium.Env):
         state, player_id = self.env.game.init_game()
         self.action_recorder = []
         observation = self.env._extract_state(state)
-        #print(observation)
+        # modify observation and info to return properly for Gymnasium environment
         obs = observation['obs']
         obs = obs.astype(int)
-        # obs['action_mask'] = obs.pop("legal_actions")
-
         info = {'player_id': player_id} | observation
         return obs, info
 
@@ -142,22 +126,24 @@ class Poker(gymnasium.Env):
         
         self.action_recorder.append((self.env.get_player_id(), action))
         next_state, next_player_id = self.env.game.step(action)
+
+        # modify to get proper return for Gymnasium environment
         observation = self.env._extract_state(next_state)
         obs = observation['obs']
         obs = obs.astype(int)
         self.stage = self.env.game.stage
         terminated = self.env.is_over()        
-
         truncated = False
         info = {'player_id': next_player_id} | observation
         
-
+        # get reward when game is over
         if terminated: 
             reward = float(self.env.get_payoffs()[0])
                 
         else:
             reward = 0
 
+        # loop through oponents moves so that the PPO agent is only training agent 0
         if not terminated:
             player_id = next_player_id
             while(player_id != 0):
@@ -168,7 +154,7 @@ class Poker(gymnasium.Env):
                     break
         return obs, reward, terminated, truncated, info
  
-
+# masking functio to hide illegal Uno actions
 def masking_fn(env):
     legal_actions = env.env.game.get_legal_actions()
     action_id = [ACTION_SPACE[legal_id] for legal_id in legal_actions]
@@ -176,12 +162,14 @@ def masking_fn(env):
     mask = [True if i in action_id else False for i in range(0, 61)]
     return mask
 
+# masking function to hide illegal Poker actions
 def poker_masking_fn(env):
     legal_actions = env.env.game.get_legal_actions()
     action_id = [i.value for i in legal_actions]
     mask = [True if i in action_id else False for i in range(0, 5)]
     return mask
 
+# Graphing function
 def set_reward_ylim(ax, curves, burn_in=0.05, pad=0.15):
     """Fit y-limits to the curves, ignoring the noisy first `burn_in` fraction of games."""
     settled = [c[int(len(c) * burn_in):] for c in curves if len(c) > 0]
@@ -189,7 +177,7 @@ def set_reward_ylim(ax, curves, burn_in=0.05, pad=0.15):
     peak = peak * (1 + pad) if peak > 0 else 1.0
     ax.set_ylim(-peak, peak)
     
-
+# Original graphing function, no longer used
 def graphResults(win_percentage, agent_wins, num_players, num_games, game, agent_rewards):
     random_wins = [0, 0, 0]
     reward_curves = []
@@ -253,6 +241,7 @@ def graphResults(win_percentage, agent_wins, num_players, num_games, game, agent
     #fig.savefig('win_rate_and_reward_vs_games.png', dpi=150)
     plt.show()
 
+# Graph results of Uno
 def graphUno(win_percentage, agent_wins, agent_rewards, num_players, num_games):
     fig, (ax_win, ax_reward) = plt.subplots(2, 1, figsize=(10, 9), sharex=True)
 
@@ -309,6 +298,7 @@ def graphUno(win_percentage, agent_wins, agent_rewards, num_players, num_games):
     fig.savefig('uno_win_rate_and_reward.png', dpi=150)
     plt.show()
 
+# Graph Poker results
 def graphPoker(win_percentage, agent_wins, agent_reward, num_players, num_games):
     fig, (ax_win, ax_reward) = plt.subplots(2, 1, figsize=(10, 9), sharex=True)
 
@@ -371,13 +361,17 @@ def graphPoker(win_percentage, agent_wins, agent_reward, num_players, num_games)
     fig.savefig('poker_win_rate_and_reward.png', dpi=150)
     plt.show()
 
+# Play Uno
 def playUno():
     num_games = 1000
     num_players = 3
     win_percentage = {'2 Players': (0,0), '3 Players': (0,0), '4 Players': (0,0)}
     agent_wins = [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
     agent_rewards = [[], []]
+
+    
     for i in range(2, num_players+1):
+        # run a game of random agents for the number of players dictated by i and get the wins and rewards
         env = rlcard.make('uno', config={'game_num_players': i, 'single_agent_mode': True})
         env.game.num_players = i
         env.num_players = i
@@ -392,11 +386,14 @@ def playUno():
                     agent_wins[i - 2][l] += 1
             agent_rewards[i - 2].append(wins[0])
     
+        # create the environment
         uno_env = Uno(env)
         masked_env = ActionMasker(uno_env, masking_fn)
         model = MaskablePPO("MlpPolicy", masked_env, gamma=0.99, seed=42, verbose=2, tensorboard_log='./ppo_logs/')
+        # train the PPO agent
         model.learn(1_000_000)
 
+        # get results of PPO evaluation
         win_percentage[f'{i} Players'] = evaluate_policy(model, masked_env, n_eval_episodes=num_games, return_episode_rewards=True)
 
     graphUno(win_percentage, agent_wins, agent_rewards, num_players, num_games)
@@ -416,24 +413,29 @@ def playPoker():
         print(env.game.get_num_players())
         agent = RandomAgent(num_actions=env.num_actions)
         env.set_agents([agent for i in range(0, env.num_players)])
+        # run a game of random agents for the number of players dictated by i
         for _ in range(0, num_games):
             _, payoffs = env.run()
             wins = payoffs.tolist()
+            # get the reward and whether or not the agent won
             for l in range(0, len(wins)):
                 agent_reward[i - 2][l] += wins[l]
             agent_wins[i - 2].append(wins[0])
     
+        # create the environment
         poker_env = Poker(env)
         masked_env = ActionMasker(poker_env, poker_masking_fn)
         model = MaskablePPO("MlpPolicy", masked_env, gamma=0.99, seed=42, verbose=2, tensorboard_log='./ppo_logs_poker/')
+        # train the environment
         model.learn(100_000)
 
+        # get evaluation
         win_percentage[f'{i} Players'] = evaluate_policy(model, masked_env, n_eval_episodes=num_games, return_episode_rewards=True)
 
     graphPoker(win_percentage, agent_wins, agent_reward, num_players, num_games)
 
 def main():
-    #playUno()
+    playUno()
     playPoker()
 
 if __name__ == "__main__":

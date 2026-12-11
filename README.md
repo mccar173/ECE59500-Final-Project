@@ -2,4 +2,4 @@
 
 # PPO
 The PPO agent can be run in the "ppo.py" file. This file requires the use of the Stable Baseline 3 PPO library.
-The file will run both Poker and Uno, each evaluated with both 2 players and 3 players. At the end of running the 3 player game, a graph will be generated to compare the average win rate and average reward of each algorithm for both 2 player and 3 player games. Additionally, TensorBoards are generated for each algorithm that show the training values over time, such as the entropy loss, policy gradient loss, and overall loss of each algorithm for both 2 and 3 players.
+The file will run both Poker and Uno, each evaluated with both 2 players and 3 players. It will also run equivalent games for having just random agents playing using the RL Card library. At the end of running the 3 player game, a graph will be generated to compare the average win rate and average reward of each algorithm for both 2 player and 3 player games. Additionally, TensorBoards are generated for each algorithm that show the training values over time, such as the entropy loss, policy gradient loss, and overall loss of each algorithm for both 2 and 3 players.

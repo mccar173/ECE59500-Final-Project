@@ -1,11 +1,6 @@
-# source: https://stable-baselines3.readthedocs.io/en/master/modules/ppo.html
-
-# @article{SuperSuit,
-#   Title = {SuperSuit: Simple Microwrappers for Reinforcement Learning Environments},
-#   Author = {Terry, J K and Black, Benjamin and Hari, Ananth},
-#   journal={arXiv preprint arXiv:2008.08932},
-#   year={2020}
-# }
+# The following website was used as a reference
+# on how to use the Maskable PPO library in Stable Baselines 3
+# https://stable-baselines3.readthedocs.io/en/master/modules/ppo.html
 
 import rlcard
 from rlcard.agents import RandomAgent

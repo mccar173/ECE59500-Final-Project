@@ -247,15 +247,15 @@ def graphUno(win_percentage, agent_wins, agent_rewards, num_players, num_games):
 
     for k in range(num_players - 1):
         rewards, lengths = win_percentage[f'{k + 2} Players']
-        rewards = np.array([float(r) for r in rewards])        # PPO, agent 0 per game
+        rewards = np.array([float(r) for r in rewards])        
         lengths = [int(l) for l in lengths]
-        rand = np.array(agent_rewards[k], dtype=float)         # Random, agent 0 per game
+        rand = np.array(agent_rewards[k], dtype=float)         
 
         games = np.arange(1, len(rewards) + 1)
         rand_games = np.arange(1, len(rand) + 1)
 
         ppo_wins = int((rewards > 0).sum())
-        random_wins = agent_wins[k][0]                         # agent 0's win count
+        random_wins = agent_wins[k][0]                       
         print(f"{f'{k + 2} Players'}: ")
         print(f"     Random Number of Wins: {random_wins}/{num_games} ({random_wins/num_games:.0%})")
         print(f"     PPO Number of Wins: {ppo_wins}/{len(rewards)} ({ppo_wins / len(rewards):.0%})")
@@ -266,14 +266,14 @@ def graphUno(win_percentage, agent_wins, agent_rewards, num_players, num_games):
         ppo_avg = np.cumsum(rewards) / games
         rand_avg = np.cumsum(rand) / rand_games
 
-        # win rate
+        
         line, = ax_win.plot(games, ppo_running, linewidth=2,
                             label=f'PPO, {k + 2} Players ({ppo_running[-1]:.0f}%)')
         c = line.get_color()
         ax_win.plot(rand_games, rand_running, linestyle='--', color=c, alpha=0.6,
                     label=f'Random, {k + 2} Players ({rand_running[-1]:.0f}%)')
 
-        # average reward
+        
         ax_reward.plot(games, ppo_avg, linewidth=2, color=c,
                        label=f'PPO, {k + 2} Players ({ppo_avg[-1]:.2f})')
         ax_reward.plot(rand_games, rand_avg, linestyle='--', color=c, alpha=0.6,
@@ -304,9 +304,9 @@ def graphPoker(win_percentage, agent_wins, agent_reward, num_players, num_games)
 
     for k in range(num_players - 1):
         rewards, lengths = win_percentage[f'{k + 2} Players']
-        rewards = np.array([float(r) for r in rewards])        # PPO, agent 0 per game
+        rewards = np.array([float(r) for r in rewards])        
         lengths = [int(l) for l in lengths]
-        rand = np.array(agent_wins[k], dtype=float)            # Random, agent 0 per game
+        rand = np.array(agent_wins[k], dtype=float)           
 
         games = np.arange(1, len(rewards) + 1)
         rand_games = np.arange(1, len(rand) + 1)
@@ -323,20 +323,20 @@ def graphPoker(win_percentage, agent_wins, agent_reward, num_players, num_games)
         ppo_cum = np.cumsum(rewards) / games
         rand_cum = np.cumsum(rand) / rand_games
 
-        # win rate
+
         line, = ax_win.plot(games, ppo_running, linewidth=2,
                             label=f'PPO, {k + 2} Players ({ppo_running[-1]:.0f}%)')
         c = line.get_color()
         ax_win.plot(rand_games, rand_running, linestyle='--', color=c, alpha=0.6,
                     label=f'Random, {k + 2} Players ({rand_running[-1]:.0f}%)')
 
-        # cumulative reward
+     
         ax_reward.plot(games, ppo_cum, linewidth=2, color=c,
                        label=f'PPO, {k + 2} Players ({ppo_cum[-1]:.0f})')
         ax_reward.plot(rand_games, rand_cum, linestyle='--', color=c, alpha=0.6,
                        label=f'Random, {k + 2} Players ({rand_cum[-1]:.0f})')
 
-    skip = num_games // 10                                   # ignore first 10% of games
+    skip = num_games // 10                        
     lines = [l.get_ydata()[skip:] for l in ax_reward.get_lines()]
     lo = min(l.min() for l in lines if len(l))
     hi = max(l.max() for l in lines if len(l))
@@ -379,7 +379,7 @@ def playUno():
         agent = RandomAgent(num_actions=env.num_actions)
         env.set_agents([agent for i in range(0, env.num_players)])
         for j in range(0, num_games):
-            _, payoffs = env.run()
+            next_state, payoffs = env.run()
             wins = payoffs.tolist()
             for l in range(0, len(wins)):
                 if wins[l] == 1:
@@ -414,8 +414,8 @@ def playPoker():
         agent = RandomAgent(num_actions=env.num_actions)
         env.set_agents([agent for i in range(0, env.num_players)])
         # run a game of random agents for the number of players dictated by i
-        for _ in range(0, num_games):
-            _, payoffs = env.run()
+        for j in range(0, num_games):
+            next_state, payoffs = env.run()
             wins = payoffs.tolist()
             # get the reward and whether or not the agent won
             for l in range(0, len(wins)):

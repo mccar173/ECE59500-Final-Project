@@ -1,0 +1,400 @@
+Ep 500 | Win: 51.7% | Eps: 0.469 | Loss: 0.0426 | Mean Q: 0.076
+avg reward:  0.034
+Ep 1000 | Win: 52.300000000000004% | Eps: 0.100 | Loss: 0.0453 | Mean Q: 0.127
+avg reward:  0.046
+Ep 1500 | Win: 49.8% | Eps: 0.100 | Loss: 0.0554 | Mean Q: 0.090
+avg reward:  -0.004
+Ep 2000 | Win: 52.7% | Eps: 0.100 | Loss: 0.0913 | Mean Q: 0.006
+avg reward:  0.054
+Ep 2500 | Win: 47.199999999999996% | Eps: 0.100 | Loss: 0.1816 | Mean Q: -0.155
+avg reward:  -0.056
+Ep 3000 | Win: 48.8% | Eps: 0.100 | Loss: 0.7397 | Mean Q: -0.809
+avg reward:  -0.024
+Ep 3500 | Win: 50.3% | Eps: 0.100 | Loss: 1.9010 | Mean Q: -1.638
+avg reward:  0.006
+Ep 4000 | Win: 49.1% | Eps: 0.100 | Loss: 2.2487 | Mean Q: -1.851
+avg reward:  -0.018
+Ep 4500 | Win: 48.9% | Eps: 0.100 | Loss: 1.9537 | Mean Q: -1.854
+avg reward:  -0.022
+Ep 5000 | Win: 47.5% | Eps: 0.100 | Loss: 1.5042 | Mean Q: -1.675
+avg reward:  -0.05
+Ep 5500 | Win: 50.3% | Eps: 0.100 | Loss: 0.9908 | Mean Q: -1.317
+avg reward:  0.006
+Ep 6000 | Win: 49.1% | Eps: 0.100 | Loss: 0.6216 | Mean Q: -0.983
+avg reward:  -0.018
+Ep 6500 | Win: 50.6% | Eps: 0.100 | Loss: 0.3642 | Mean Q: -0.702
+avg reward:  0.012
+Ep 7000 | Win: 50.2% | Eps: 0.100 | Loss: 0.1782 | Mean Q: -0.395
+avg reward:  0.004
+Ep 7500 | Win: 51.9% | Eps: 0.100 | Loss: 0.0856 | Mean Q: -0.276
+avg reward:  0.038
+Ep 8000 | Win: 48.1% | Eps: 0.100 | Loss: 0.0529 | Mean Q: -0.240
+avg reward:  -0.038
+Ep 8500 | Win: 50.7% | Eps: 0.100 | Loss: 0.0427 | Mean Q: -0.214
+avg reward:  0.014
+Ep 9000 | Win: 48.9% | Eps: 0.100 | Loss: 0.0391 | Mean Q: -0.110
+avg reward:  -0.022
+Ep 9500 | Win: 48.3% | Eps: 0.100 | Loss: 0.0355 | Mean Q: -0.022
+avg reward:  -0.034
+Ep 10000 | Win: 50.5% | Eps: 0.100 | Loss: 0.0364 | Mean Q: -0.031
+avg reward:  0.01
+Ep 10500 | Win: 50.3% | Eps: 0.100 | Loss: 0.0369 | Mean Q: -0.091
+avg reward:  0.006
+Ep 11000 | Win: 53.0% | Eps: 0.100 | Loss: 0.0352 | Mean Q: -0.098
+avg reward:  0.06
+Ep 11500 | Win: 53.2% | Eps: 0.100 | Loss: 0.0314 | Mean Q: -0.054
+avg reward:  0.064
+Ep 12000 | Win: 52.800000000000004% | Eps: 0.100 | Loss: 0.0283 | Mean Q: -0.044
+avg reward:  0.056
+Ep 12500 | Win: 52.0% | Eps: 0.100 | Loss: 0.0272 | Mean Q: -0.061
+avg reward:  0.04
+Ep 13000 | Win: 52.1% | Eps: 0.100 | Loss: 0.0265 | Mean Q: -0.066
+avg reward:  0.042
+Ep 13500 | Win: 50.9% | Eps: 0.100 | Loss: 0.0269 | Mean Q: -0.098
+avg reward:  0.018
+Ep 14000 | Win: 50.7% | Eps: 0.100 | Loss: 0.0281 | Mean Q: -0.111
+avg reward:  0.014
+Ep 14500 | Win: 52.400000000000006% | Eps: 0.100 | Loss: 0.0292 | Mean Q: -0.138
+avg reward:  0.048
+Ep 15000 | Win: 50.3% | Eps: 0.100 | Loss: 0.0322 | Mean Q: -0.173
+avg reward:  0.006
+Ep 15500 | Win: 52.6% | Eps: 0.100 | Loss: 0.0323 | Mean Q: -0.198
+avg reward:  0.052
+Ep 16000 | Win: 51.2% | Eps: 0.100 | Loss: 0.0332 | Mean Q: -0.216
+avg reward:  0.024
+Ep 16500 | Win: 48.9% | Eps: 0.100 | Loss: 0.0343 | Mean Q: -0.214
+avg reward:  -0.022
+Ep 17000 | Win: 51.5% | Eps: 0.100 | Loss: 0.0339 | Mean Q: -0.212
+avg reward:  0.03
+Ep 17500 | Win: 53.1% | Eps: 0.100 | Loss: 0.0349 | Mean Q: -0.237
+avg reward:  0.062
+Ep 18000 | Win: 52.6% | Eps: 0.100 | Loss: 0.0385 | Mean Q: -0.244
+avg reward:  0.052
+Ep 18500 | Win: 51.800000000000004% | Eps: 0.100 | Loss: 0.0401 | Mean Q: -0.244
+avg reward:  0.036
+Ep 19000 | Win: 54.50000000000001% | Eps: 0.100 | Loss: 0.0379 | Mean Q: -0.238
+avg reward:  0.09
+Ep 19500 | Win: 55.400000000000006% | Eps: 0.100 | Loss: 0.0354 | Mean Q: -0.235
+avg reward:  0.108
+Ep 20000 | Win: 52.1% | Eps: 0.100 | Loss: 0.0361 | Mean Q: -0.224
+avg reward:  0.042
+Ep 20500 | Win: 50.6% | Eps: 0.100 | Loss: 0.0354 | Mean Q: -0.209
+avg reward:  0.012
+Ep 21000 | Win: 49.3% | Eps: 0.100 | Loss: 0.0338 | Mean Q: -0.207
+avg reward:  -0.014
+Ep 21500 | Win: 52.2% | Eps: 0.100 | Loss: 0.0338 | Mean Q: -0.186
+avg reward:  0.044
+Ep 22000 | Win: 51.6% | Eps: 0.100 | Loss: 0.0325 | Mean Q: -0.141
+avg reward:  0.032
+Ep 22500 | Win: 51.9% | Eps: 0.100 | Loss: 0.0302 | Mean Q: -0.122
+avg reward:  0.038
+Ep 23000 | Win: 52.6% | Eps: 0.100 | Loss: 0.0303 | Mean Q: -0.122
+avg reward:  0.052
+Ep 23500 | Win: 52.0% | Eps: 0.100 | Loss: 0.0313 | Mean Q: -0.102
+avg reward:  0.04
+Ep 24000 | Win: 51.5% | Eps: 0.100 | Loss: 0.0305 | Mean Q: -0.071
+avg reward:  0.03
+Ep 24500 | Win: 52.5% | Eps: 0.100 | Loss: 0.0295 | Mean Q: -0.061
+avg reward:  0.05
+Ep 25000 | Win: 50.5% | Eps: 0.100 | Loss: 0.0283 | Mean Q: -0.053
+avg reward:  0.01
+Ep 25500 | Win: 50.8% | Eps: 0.100 | Loss: 0.0289 | Mean Q: -0.042
+avg reward:  0.016
+Ep 26000 | Win: 52.800000000000004% | Eps: 0.100 | Loss: 0.0289 | Mean Q: -0.024
+avg reward:  0.056
+Ep 26500 | Win: 56.2% | Eps: 0.100 | Loss: 0.0283 | Mean Q: -0.007
+avg reward:  0.124
+Ep 27000 | Win: 52.1% | Eps: 0.100 | Loss: 0.0284 | Mean Q: 0.003
+avg reward:  0.042
+Ep 27500 | Win: 52.400000000000006% | Eps: 0.100 | Loss: 0.0285 | Mean Q: -0.025
+avg reward:  0.048
+Ep 28000 | Win: 51.2% | Eps: 0.100 | Loss: 0.0285 | Mean Q: -0.025
+avg reward:  0.024
+Ep 28500 | Win: 53.1% | Eps: 0.100 | Loss: 0.0285 | Mean Q: -0.008
+avg reward:  0.062
+Ep 29000 | Win: 50.9% | Eps: 0.100 | Loss: 0.0292 | Mean Q: 0.015
+avg reward:  0.018
+Ep 29500 | Win: 52.0% | Eps: 0.100 | Loss: 0.0296 | Mean Q: 0.021
+avg reward:  0.04
+Ep 30000 | Win: 54.900000000000006% | Eps: 0.100 | Loss: 0.0288 | Mean Q: 0.006
+avg reward:  0.098
+Ep 30500 | Win: 54.0% | Eps: 0.100 | Loss: 0.0285 | Mean Q: -0.005
+avg reward:  0.08
+Ep 31000 | Win: 54.400000000000006% | Eps: 0.100 | Loss: 0.0284 | Mean Q: -0.009
+avg reward:  0.088
+Ep 31500 | Win: 55.50000000000001% | Eps: 0.100 | Loss: 0.0287 | Mean Q: -0.006
+avg reward:  0.11
+Ep 32000 | Win: 52.800000000000004% | Eps: 0.100 | Loss: 0.0283 | Mean Q: -0.010
+avg reward:  0.056
+Ep 32500 | Win: 51.800000000000004% | Eps: 0.100 | Loss: 0.0278 | Mean Q: 0.007
+avg reward:  0.036
+Ep 33000 | Win: 51.7% | Eps: 0.100 | Loss: 0.0279 | Mean Q: 0.003
+avg reward:  0.034
+Ep 33500 | Win: 55.400000000000006% | Eps: 0.100 | Loss: 0.0285 | Mean Q: -0.030
+avg reward:  0.108
+Ep 34000 | Win: 52.800000000000004% | Eps: 0.100 | Loss: 0.0284 | Mean Q: -0.029
+avg reward:  0.056
+Ep 34500 | Win: 53.5% | Eps: 0.100 | Loss: 0.0300 | Mean Q: -0.018
+avg reward:  0.07
+Ep 35000 | Win: 52.400000000000006% | Eps: 0.100 | Loss: 0.0295 | Mean Q: -0.013
+avg reward:  0.048
+Ep 35500 | Win: 52.7% | Eps: 0.100 | Loss: 0.0304 | Mean Q: 0.009
+avg reward:  0.054
+Ep 36000 | Win: 54.1% | Eps: 0.100 | Loss: 0.0301 | Mean Q: 0.011
+avg reward:  0.082
+Ep 36500 | Win: 54.1% | Eps: 0.100 | Loss: 0.0302 | Mean Q: 0.013
+avg reward:  0.082
+Ep 37000 | Win: 51.9% | Eps: 0.100 | Loss: 0.0307 | Mean Q: 0.015
+avg reward:  0.038
+Ep 37500 | Win: 52.7% | Eps: 0.100 | Loss: 0.0294 | Mean Q: 0.009
+avg reward:  0.054
+Ep 38000 | Win: 56.699999999999996% | Eps: 0.100 | Loss: 0.0294 | Mean Q: -0.008
+avg reward:  0.134
+Ep 38500 | Win: 52.7% | Eps: 0.100 | Loss: 0.0321 | Mean Q: -0.002
+avg reward:  0.054
+Ep 39000 | Win: 52.6% | Eps: 0.100 | Loss: 0.0309 | Mean Q: 0.032
+avg reward:  0.052
+Ep 39500 | Win: 53.6% | Eps: 0.100 | Loss: 0.0304 | Mean Q: 0.026
+avg reward:  0.072
+Ep 40000 | Win: 54.1% | Eps: 0.100 | Loss: 0.0307 | Mean Q: 0.027
+avg reward:  0.082
+Ep 40500 | Win: 50.6% | Eps: 0.100 | Loss: 0.0304 | Mean Q: 0.027
+avg reward:  0.012
+Ep 41000 | Win: 53.5% | Eps: 0.100 | Loss: 0.0305 | Mean Q: 0.012
+avg reward:  0.07
+Ep 41500 | Win: 53.7% | Eps: 0.100 | Loss: 0.0301 | Mean Q: -0.002
+avg reward:  0.074
+Ep 42000 | Win: 51.7% | Eps: 0.100 | Loss: 0.0299 | Mean Q: -0.012
+avg reward:  0.034
+Ep 42500 | Win: 52.1% | Eps: 0.100 | Loss: 0.0309 | Mean Q: -0.011
+avg reward:  0.042
+Ep 43000 | Win: 53.0% | Eps: 0.100 | Loss: 0.0302 | Mean Q: -0.015
+avg reward:  0.06
+Ep 43500 | Win: 51.7% | Eps: 0.100 | Loss: 0.0305 | Mean Q: -0.004
+avg reward:  0.034
+Ep 44000 | Win: 51.7% | Eps: 0.100 | Loss: 0.0318 | Mean Q: 0.010
+avg reward:  0.034
+Ep 44500 | Win: 53.5% | Eps: 0.100 | Loss: 0.0330 | Mean Q: 0.006
+avg reward:  0.07
+Ep 45000 | Win: 54.400000000000006% | Eps: 0.100 | Loss: 0.0323 | Mean Q: 0.029
+avg reward:  0.088
+Ep 45500 | Win: 50.3% | Eps: 0.100 | Loss: 0.0316 | Mean Q: 0.042
+avg reward:  0.006
+Ep 46000 | Win: 51.300000000000004% | Eps: 0.100 | Loss: 0.0305 | Mean Q: 0.003
+avg reward:  0.026
+Ep 46500 | Win: 53.300000000000004% | Eps: 0.100 | Loss: 0.0308 | Mean Q: -0.017
+avg reward:  0.066
+Ep 47000 | Win: 52.5% | Eps: 0.100 | Loss: 0.0309 | Mean Q: -0.011
+avg reward:  0.05
+Ep 47500 | Win: 57.4% | Eps: 0.100 | Loss: 0.0318 | Mean Q: 0.010
+avg reward:  0.148
+Ep 48000 | Win: 53.1% | Eps: 0.100 | Loss: 0.0314 | Mean Q: 0.018
+avg reward:  0.062
+Ep 48500 | Win: 55.900000000000006% | Eps: 0.100 | Loss: 0.0318 | Mean Q: 0.020
+avg reward:  0.118
+Ep 49000 | Win: 56.89999999999999% | Eps: 0.100 | Loss: 0.0336 | Mean Q: 0.045
+avg reward:  0.138
+Ep 49500 | Win: 54.900000000000006% | Eps: 0.100 | Loss: 0.0354 | Mean Q: 0.066
+avg reward:  0.098
+Ep 50000 | Win: 55.60000000000001% | Eps: 0.100 | Loss: 0.0341 | Mean Q: 0.055
+avg reward:  0.112
+Ep 50500 | Win: 53.300000000000004% | Eps: 0.100 | Loss: 0.0339 | Mean Q: 0.036
+avg reward:  0.066
+Ep 51000 | Win: 54.50000000000001% | Eps: 0.100 | Loss: 0.0349 | Mean Q: 0.015
+avg reward:  0.09
+Ep 51500 | Win: 55.60000000000001% | Eps: 0.100 | Loss: 0.0329 | Mean Q: -0.010
+avg reward:  0.112
+Ep 52000 | Win: 55.900000000000006% | Eps: 0.100 | Loss: 0.0325 | Mean Q: -0.007
+avg reward:  0.118
+Ep 52500 | Win: 56.89999999999999% | Eps: 0.100 | Loss: 0.0324 | Mean Q: 0.006
+avg reward:  0.138
+Ep 53000 | Win: 55.00000000000001% | Eps: 0.100 | Loss: 0.0333 | Mean Q: -0.003
+avg reward:  0.1
+Ep 53500 | Win: 54.0% | Eps: 0.100 | Loss: 0.0346 | Mean Q: 0.002
+avg reward:  0.08
+Ep 54000 | Win: 54.900000000000006% | Eps: 0.100 | Loss: 0.0337 | Mean Q: 0.031
+avg reward:  0.098
+Ep 54500 | Win: 54.6% | Eps: 0.100 | Loss: 0.0355 | Mean Q: 0.046
+avg reward:  0.092
+Ep 55000 | Win: 55.2% | Eps: 0.100 | Loss: 0.0349 | Mean Q: 0.051
+avg reward:  0.104
+Ep 55500 | Win: 54.1% | Eps: 0.100 | Loss: 0.0359 | Mean Q: 0.052
+avg reward:  0.082
+Ep 56000 | Win: 54.0% | Eps: 0.100 | Loss: 0.0371 | Mean Q: 0.056
+avg reward:  0.08
+Ep 56500 | Win: 56.10000000000001% | Eps: 0.100 | Loss: 0.0355 | Mean Q: 0.073
+avg reward:  0.122
+Ep 57000 | Win: 54.7% | Eps: 0.100 | Loss: 0.0347 | Mean Q: 0.067
+avg reward:  0.094
+Ep 57500 | Win: 55.60000000000001% | Eps: 0.100 | Loss: 0.0339 | Mean Q: 0.081
+avg reward:  0.112
+Ep 58000 | Win: 59.5% | Eps: 0.100 | Loss: 0.0327 | Mean Q: 0.073
+avg reward:  0.19
+Ep 58500 | Win: 56.599999999999994% | Eps: 0.100 | Loss: 0.0336 | Mean Q: 0.054
+avg reward:  0.132
+Ep 59000 | Win: 59.3% | Eps: 0.100 | Loss: 0.0330 | Mean Q: 0.024
+avg reward:  0.186
+Ep 59500 | Win: 57.49999999999999% | Eps: 0.100 | Loss: 0.0331 | Mean Q: 0.026
+avg reward:  0.15
+Ep 60000 | Win: 56.699999999999996% | Eps: 0.100 | Loss: 0.0343 | Mean Q: 0.024
+avg reward:  0.134
+Ep 60500 | Win: 55.400000000000006% | Eps: 0.100 | Loss: 0.0343 | Mean Q: 0.025
+avg reward:  0.108
+Ep 61000 | Win: 55.400000000000006% | Eps: 0.100 | Loss: 0.0344 | Mean Q: 0.031
+avg reward:  0.108
+Ep 61500 | Win: 54.900000000000006% | Eps: 0.100 | Loss: 0.0342 | Mean Q: 0.034
+avg reward:  0.098
+Ep 62000 | Win: 55.00000000000001% | Eps: 0.100 | Loss: 0.0343 | Mean Q: 0.032
+avg reward:  0.1
+Ep 62500 | Win: 55.400000000000006% | Eps: 0.100 | Loss: 0.0349 | Mean Q: 0.021
+avg reward:  0.108
+Ep 63000 | Win: 56.89999999999999% | Eps: 0.100 | Loss: 0.0348 | Mean Q: 0.016
+avg reward:  0.138
+Ep 63500 | Win: 56.3% | Eps: 0.100 | Loss: 0.0347 | Mean Q: 0.033
+avg reward:  0.126
+Ep 64000 | Win: 57.8% | Eps: 0.100 | Loss: 0.0344 | Mean Q: 0.037
+avg reward:  0.156
+Ep 64500 | Win: 53.6% | Eps: 0.100 | Loss: 0.0365 | Mean Q: 0.030
+avg reward:  0.072
+Ep 65000 | Win: 55.300000000000004% | Eps: 0.100 | Loss: 0.0349 | Mean Q: 0.033
+avg reward:  0.106
+Ep 65500 | Win: 56.89999999999999% | Eps: 0.100 | Loss: 0.0332 | Mean Q: 0.026
+avg reward:  0.138
+Ep 66000 | Win: 55.1% | Eps: 0.100 | Loss: 0.0335 | Mean Q: 0.021
+avg reward:  0.102
+Ep 66500 | Win: 56.89999999999999% | Eps: 0.100 | Loss: 0.0351 | Mean Q: 0.042
+avg reward:  0.138
+Ep 67000 | Win: 57.199999999999996% | Eps: 0.100 | Loss: 0.0368 | Mean Q: 0.067
+avg reward:  0.144
+Ep 67500 | Win: 54.400000000000006% | Eps: 0.100 | Loss: 0.0357 | Mean Q: 0.050
+avg reward:  0.088
+Ep 68000 | Win: 56.699999999999996% | Eps: 0.100 | Loss: 0.0340 | Mean Q: -0.008
+avg reward:  0.134
+Ep 68500 | Win: 56.3% | Eps: 0.100 | Loss: 0.0343 | Mean Q: -0.002
+avg reward:  0.126
+Ep 69000 | Win: 54.7% | Eps: 0.100 | Loss: 0.0354 | Mean Q: 0.038
+avg reward:  0.094
+Ep 69500 | Win: 54.300000000000004% | Eps: 0.100 | Loss: 0.0347 | Mean Q: 0.055
+avg reward:  0.086
+Ep 70000 | Win: 55.50000000000001% | Eps: 0.100 | Loss: 0.0356 | Mean Q: 0.047
+avg reward:  0.11
+Ep 70500 | Win: 56.00000000000001% | Eps: 0.100 | Loss: 0.0357 | Mean Q: 0.046
+avg reward:  0.12
+Ep 71000 | Win: 59.199999999999996% | Eps: 0.100 | Loss: 0.0355 | Mean Q: 0.061
+avg reward:  0.184
+Ep 71500 | Win: 57.9% | Eps: 0.100 | Loss: 0.0358 | Mean Q: 0.084
+avg reward:  0.158
+Ep 72000 | Win: 57.099999999999994% | Eps: 0.100 | Loss: 0.0345 | Mean Q: 0.068
+avg reward:  0.142
+Ep 72500 | Win: 58.9% | Eps: 0.100 | Loss: 0.0345 | Mean Q: 0.020
+avg reward:  0.178
+Ep 73000 | Win: 56.99999999999999% | Eps: 0.100 | Loss: 0.0348 | Mean Q: 0.010
+avg reward:  0.14
+Ep 73500 | Win: 57.099999999999994% | Eps: 0.100 | Loss: 0.0357 | Mean Q: 0.050
+avg reward:  0.142
+Ep 74000 | Win: 55.400000000000006% | Eps: 0.100 | Loss: 0.0365 | Mean Q: 0.074
+avg reward:  0.108
+Ep 74500 | Win: 55.400000000000006% | Eps: 0.100 | Loss: 0.0346 | Mean Q: 0.074
+avg reward:  0.108
+Ep 75000 | Win: 56.39999999999999% | Eps: 0.100 | Loss: 0.0337 | Mean Q: 0.055
+avg reward:  0.128
+Ep 75500 | Win: 54.1% | Eps: 0.100 | Loss: 0.0344 | Mean Q: 0.035
+avg reward:  0.082
+Ep 76000 | Win: 56.39999999999999% | Eps: 0.100 | Loss: 0.0354 | Mean Q: 0.026
+avg reward:  0.128
+Ep 76500 | Win: 56.89999999999999% | Eps: 0.100 | Loss: 0.0353 | Mean Q: 0.027
+avg reward:  0.138
+Ep 77000 | Win: 54.50000000000001% | Eps: 0.100 | Loss: 0.0361 | Mean Q: 0.050
+avg reward:  0.09
+Ep 77500 | Win: 57.4% | Eps: 0.100 | Loss: 0.0357 | Mean Q: 0.056
+avg reward:  0.148
+Ep 78000 | Win: 56.89999999999999% | Eps: 0.100 | Loss: 0.0365 | Mean Q: 0.022
+avg reward:  0.138
+Ep 78500 | Win: 56.00000000000001% | Eps: 0.100 | Loss: 0.0362 | Mean Q: 0.010
+avg reward:  0.12
+Ep 79000 | Win: 55.00000000000001% | Eps: 0.100 | Loss: 0.0346 | Mean Q: 0.005
+avg reward:  0.1
+Ep 79500 | Win: 59.4% | Eps: 0.100 | Loss: 0.0344 | Mean Q: 0.009
+avg reward:  0.188
+Ep 80000 | Win: 57.099999999999994% | Eps: 0.100 | Loss: 0.0359 | Mean Q: 0.029
+avg reward:  0.142
+Ep 80500 | Win: 57.099999999999994% | Eps: 0.100 | Loss: 0.0358 | Mean Q: 0.023
+avg reward:  0.142
+Ep 81000 | Win: 55.300000000000004% | Eps: 0.100 | Loss: 0.0365 | Mean Q: 0.013
+avg reward:  0.106
+Ep 81500 | Win: 60.3% | Eps: 0.100 | Loss: 0.0372 | Mean Q: 0.023
+avg reward:  0.206
+Ep 82000 | Win: 57.199999999999996% | Eps: 0.100 | Loss: 0.0367 | Mean Q: 0.028
+avg reward:  0.144
+Ep 82500 | Win: 54.7% | Eps: 0.100 | Loss: 0.0381 | Mean Q: 0.047
+avg reward:  0.094
+Ep 83000 | Win: 57.49999999999999% | Eps: 0.100 | Loss: 0.0375 | Mean Q: 0.045
+avg reward:  0.15
+Ep 83500 | Win: 55.900000000000006% | Eps: 0.100 | Loss: 0.0378 | Mean Q: 0.020
+avg reward:  0.118
+Ep 84000 | Win: 57.49999999999999% | Eps: 0.100 | Loss: 0.0363 | Mean Q: 0.013
+avg reward:  0.15
+Ep 84500 | Win: 57.599999999999994% | Eps: 0.100 | Loss: 0.0363 | Mean Q: 0.028
+avg reward:  0.152
+Ep 85000 | Win: 58.699999999999996% | Eps: 0.100 | Loss: 0.0366 | Mean Q: 0.010
+avg reward:  0.174
+Ep 85500 | Win: 55.900000000000006% | Eps: 0.100 | Loss: 0.0374 | Mean Q: 0.010
+avg reward:  0.118
+Ep 86000 | Win: 58.5% | Eps: 0.100 | Loss: 0.0379 | Mean Q: 0.037
+avg reward:  0.17
+Ep 86500 | Win: 56.49999999999999% | Eps: 0.100 | Loss: 0.0375 | Mean Q: 0.052
+avg reward:  0.13
+Ep 87000 | Win: 56.49999999999999% | Eps: 0.100 | Loss: 0.0372 | Mean Q: 0.046
+avg reward:  0.13
+Ep 87500 | Win: 54.900000000000006% | Eps: 0.100 | Loss: 0.0363 | Mean Q: 0.039
+avg reward:  0.098
+Ep 88000 | Win: 56.8% | Eps: 0.100 | Loss: 0.0364 | Mean Q: 0.064
+avg reward:  0.136
+Ep 88500 | Win: 57.4% | Eps: 0.100 | Loss: 0.0372 | Mean Q: 0.088
+avg reward:  0.148
+Ep 89000 | Win: 56.2% | Eps: 0.100 | Loss: 0.0371 | Mean Q: 0.070
+avg reward:  0.124
+Ep 89500 | Win: 57.99999999999999% | Eps: 0.100 | Loss: 0.0380 | Mean Q: 0.049
+avg reward:  0.16
+Ep 90000 | Win: 57.49999999999999% | Eps: 0.100 | Loss: 0.0381 | Mean Q: 0.045
+avg reward:  0.15
+Ep 90500 | Win: 56.2% | Eps: 0.100 | Loss: 0.0375 | Mean Q: 0.053
+avg reward:  0.124
+Ep 91000 | Win: 56.3% | Eps: 0.100 | Loss: 0.0380 | Mean Q: 0.063
+avg reward:  0.126
+Ep 91500 | Win: 56.89999999999999% | Eps: 0.100 | Loss: 0.0386 | Mean Q: 0.054
+avg reward:  0.138
+Ep 92000 | Win: 60.6% | Eps: 0.100 | Loss: 0.0374 | Mean Q: 0.021
+avg reward:  0.212
+Ep 92500 | Win: 57.099999999999994% | Eps: 0.100 | Loss: 0.0371 | Mean Q: 0.018
+avg reward:  0.142
+Ep 93000 | Win: 57.199999999999996% | Eps: 0.100 | Loss: 0.0391 | Mean Q: 0.043
+avg reward:  0.144
+Ep 93500 | Win: 59.699999999999996% | Eps: 0.100 | Loss: 0.0389 | Mean Q: 0.068
+avg reward:  0.194
+Ep 94000 | Win: 57.49999999999999% | Eps: 0.100 | Loss: 0.0389 | Mean Q: 0.055
+avg reward:  0.15
+Ep 94500 | Win: 60.199999999999996% | Eps: 0.100 | Loss: 0.0387 | Mean Q: 0.044
+avg reward:  0.204
+Ep 95000 | Win: 56.00000000000001% | Eps: 0.100 | Loss: 0.0389 | Mean Q: 0.042
+avg reward:  0.12
+Ep 95500 | Win: 56.599999999999994% | Eps: 0.100 | Loss: 0.0382 | Mean Q: 0.044
+avg reward:  0.132
+Ep 96000 | Win: 58.9% | Eps: 0.100 | Loss: 0.0380 | Mean Q: 0.072
+avg reward:  0.178
+Ep 96500 | Win: 59.4% | Eps: 0.100 | Loss: 0.0359 | Mean Q: 0.064
+avg reward:  0.188
+Ep 97000 | Win: 58.699999999999996% | Eps: 0.100 | Loss: 0.0364 | Mean Q: 0.034
+avg reward:  0.174
+Ep 97500 | Win: 54.800000000000004% | Eps: 0.100 | Loss: 0.0373 | Mean Q: 0.033
+avg reward:  0.096
+Ep 98000 | Win: 57.99999999999999% | Eps: 0.100 | Loss: 0.0391 | Mean Q: 0.036
+avg reward:  0.16
+Ep 98500 | Win: 56.599999999999994% | Eps: 0.100 | Loss: 0.0393 | Mean Q: 0.054
+avg reward:  0.132
+Ep 99000 | Win: 58.4% | Eps: 0.100 | Loss: 0.0380 | Mean Q: 0.061
+avg reward:  0.168
+Ep 99500 | Win: 58.5% | Eps: 0.100 | Loss: 0.0380 | Mean Q: 0.050
+avg reward:  0.17
+Ep 100000 | Win: 56.39999999999999% | Eps: 0.100 | Loss: 0.0382 | Mean Q: 0.065
+avg reward:  0.128
